@@ -31,13 +31,14 @@ Graph <- function (Data, Espece="TOT", Variable='ST_HA',listePlacette){
 
 Data <-SortiePlacette(Data)
 
-IndexResiduel<-Data %>%
-               arrange(PlacetteID,Annee,-Residuel) %>%
-               group_by(PlacetteID,Annee) %>%
-               summarise(Residuel=first(Residuel))
+# IndexResiduel<-Data %>%
+#                arrange(PlacetteID,Annee,-Residuel) %>%
+#                group_by(PlacetteID,Annee) %>%
+#                summarise(Residuel=first(Residuel))
 
 Data<-Data%>%
-      inner_join(IndexResiduel, by=c("PlacetteID","Annee","Residuel")) %>%
+      #inner_join(IndexResiduel, by=c("PlacetteID","Annee","Residuel")) %>%
+      arrange(PlacetteID,Annee,Residuel) %>%
       filter(GrEspece==Espece & PlacetteID %in% listePlacette)
 
   if (Variable=='ST_HA'){
